@@ -253,7 +253,7 @@ class X4DataSection(X4Section):
                        self.LPR):  # skip begin & end of section tags
             row = ''
             for j in range(self.LPR):
-                row += unprocessed_section[i + j][0:67].ljust(66).replace('\n', '')
+                row += unprocessed_section[i + j][0:66].ljust(66).replace('\n', '')
             collapsed_section.append(row)
         # collect labels, units & pointers
         for j in range(self.numcols):

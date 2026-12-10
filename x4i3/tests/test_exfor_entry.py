@@ -356,6 +356,21 @@ class TestX4DataSection(unittest.TestCase):
         self.assertEqual(x4ds['UNITS', 0], 'MEV')
         self.assertEqual(x4ds[0, 0], 56.0)
 
+    def test_multiline_rows_with_record_identifiers(self):
+        # EXFOR lines carry a record identifier in columns 67-80. Data rows with more than six columns wrap onto
+        # continuation lines; only columns 1-66 of each line are data. Reading column 67 shifts every field of the
+        # continuation line by one column (silently corrupting values or raising BrokenNumberError).
+        plain = test_data.split('\n')
+        with_ids = [line.ljust(66) + '%13d' % (1234500200000 + k) if k not in (0, len(plain) - 1) else line
+                    for k, line in enumerate(plain)]
+        reference = exfor_section.X4DataSection('DATA', plain)
+        x4ds = exfor_section.X4DataSection('DATA', with_ids)
+        self.assertEqual(x4ds.labels, reference.labels)
+        self.assertEqual(x4ds.units, reference.units)
+        self.assertEqual(x4ds.pointers, reference.pointers)
+        self.assertEqual(x4ds.data, reference.data)
+        self.assertEqual(x4ds[0, 6], 528.8)
+
     def test_complicated_data(self):
         x4ds = exfor_section.X4DataSection('DATA', test_data.split('\n'))
         #open( 'a', mode='w' ).writelines( str( x4ds ) )
