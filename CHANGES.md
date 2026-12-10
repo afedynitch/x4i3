@@ -1,5 +1,11 @@
 # Changelog
 
+## x4i3 - 1.2.6 10/12/2026
+
+- Fixed parsing of DATA rows that wrap onto continuation lines: only columns 1-66 are read, so record identifiers in columns 67-80 no longer shift or corrupt values (#13, thanks to @beykyle).
+- GitHub Actions CI testing Python 3.10-3.14, with automatic PyPI upload on version tags (#10).
+- First PyPI release since 1.2.4; includes the database update to 2023/12/31 from 1.2.5.
+
 ## x4i3 - 1.2.5 05/08/2024
 
 - Update to database version 2023/12/31.
